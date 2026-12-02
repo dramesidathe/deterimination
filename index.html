@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETERMINATION | Streetwear</title>
+    <meta name="description" content="DETERMINATION - Streetwear premium au Sénégal.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- BARRE D'ANNONCE -->
+    <div class="announcement">
+        BIENVENUE CHEZ DETERMINATION — STREETWEAR PREMIUM
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="DETERMINATION" class="header-logo">
+        </a>
+
+        <nav class="navigation">
+            <a href="#accueil">ACCUEIL</a>
+            <a href="#boutique">SHOP</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="search-toggle" aria-label="Rechercher">⌕</button>
+            <button id="cart-toggle" aria-label="Ouvrir le panier">
+                🛒 PANIER (<span id="cart-count">0</span>)
+            </button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+        </div>
+
+    </header>
+    <!-- RECHERCHE -->
+    <div class="search-area" id="search-area">
+        <input type="search" id="search-input" placeholder="Rechercher un vêtement...">
+    </div>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero" id="accueil">
+            <div class="hero-content">
+                <p class="hero-small">THE NEW STREETWEAR CULTURE</p>
+                <h1>YOUR LIFE.<br>YOUR RULES.</h1>
+                <p class="hero-description">
+                    Ne suis pas les tendances. Crée ton propre chemin.
+                </p>
+                <a href="#boutique" class="hero-button">DÉCOUVRIR LA COLLECTION ↗</a>
+            </div>
+            <div class="hero-number">D / 01</div>
+        </section>
+
+        <!-- COLLECTION -->
+        <section class="collection section" id="boutique">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE OUR WORLD</p>
+                    <h2>LA COLLECTION<span>.</span></h2>
+                </div>
+                <p class="collection-note">DES PIÈCES POUR AFFIRMER TON STYLE.</p>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="categories">
+                <button class="category-btn active" data-category="tout">Toutes</button>
+                <button class="category-btn" data-category="tshirt">T-shirts</button>
+                <button class="category-btn" data-category="hoodie">Hoodies</button>
+                <button class="category-btn" data-category="basic">Basic</button>
+                <button class="category-btn" data-category="bonnet">Bonnets</button>
+                <button class="category-btn" data-category="sac-a-dos">Sacs à dos</button>
+            </div>
+
+            <!-- PRODUITS GÉNÉRÉS PAR JAVASCRIPT -->
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <!-- BANNIÈRE -->
+        <section class="brand-banner">
+            <p>MORE THAN CLOTHING</p>
+            <h2>WEAR YOUR<br>DETERMINATION.</h2>
+            <a href="#boutique">EXPLORE THE SHOP ↗</a>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <p class="eyebrow">CONTACTEZ-NOUS</p>
+            <h2>ON EST DISPONIBLE.</h2>
+            <p>Passez votre commande ou demandez plus d'infos.</p>
+            <div class="contact-info">
+                <p>📞 WhatsApp : <a href="https://wa.me/221774620421">221 77 46 20 421</a></p>
+                <p>💳 Paiement Wave : 221 77 46 20 421</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#" class="footer-logo">
+            <img src="images/logo.png" alt="DETERMINATION" class="footer-logo-img">
+        </a>
+        <p>LE STYLE EST UNE ATTITUDE.</p>
+        <div class="footer-links">
+            <a href="#accueil">ACCUEIL</a>
+            <a href="#boutique">BOUTIQUE</a>
+            <a href="#contact">CONTACT</a>
+            <a href="/admin" style="margin-left:auto;">ADMIN</a>
+        </div>
+        <p class="copyright">© 2026 DÉTERMINATION. TOUS DROITS RÉSERVÉS.</p>
+    </footer>
+
+    <!-- FOND DU PANIER -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- PANIER -->
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>TON PANIER</h2>
+            <button id="close-cart" aria-label="Fermer le panier">✕</button>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <p class="empty-cart">Ton panier est vide.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>TOTAL</span>
+                <strong id="cart-total">0 FCFA</strong>
+            </div>
+
+            <div id="customer-form" class="customer-form" style="display:none;">
+                <h3>Tes informations</h3>
+                <input type="text" id="customer-name" placeholder="Ton nom complet">
+                <input type="tel" id="customer-phone" placeholder="Ton numéro de téléphone">
+                <input type="text" id="customer-address" placeholder="Ton adresse de livraison">
+                <button id="confirm-order" class="checkout-button">Confirmer la commande ↗</button>
+                <button id="cancel-order" type="button" style="background:#eee;color:#111;margin-top:10px;">Annuler</button>
+            </div>
+
+            <button id="checkout-button" class="checkout-button">
+                COMMANDER SUR WHATSAPP ↗
+            </button>
+        </div>
+    </aside>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="scroll-top" class="scroll-top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
