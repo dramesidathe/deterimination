@@ -132,8 +132,8 @@ app.post('/admin/products', requireAuth, (req, res) => {
         price: Number(price),
         category,
         gender: gender || '',
-        image: image || '',
-        backImage: backImage || '',
+        image: image ? (image.startsWith('images/') || image.startsWith('http') ? image : 'images/' + image) : '',
+        backImage: backImage ? (backImage.startsWith('images/') || backImage.startsWith('http') ? backImage : 'images/' + backImage) : '',
         tag: tag || '',
         stock: stock ? Number(stock) : 0
     };
@@ -154,8 +154,8 @@ app.put('/admin/products/:id', requireAuth, (req, res) => {
         price: price !== undefined ? Number(price) : products[index].price,
         category: category !== undefined ? category : products[index].category,
         gender: gender !== undefined ? gender : products[index].gender,
-        image: image !== undefined ? image : products[index].image,
-        backImage: backImage !== undefined ? backImage : products[index].backImage,
+        image: image !== undefined ? (image ? (image.startsWith('images/') || image.startsWith('http') ? image : 'images/' + image) : '') : products[index].image,
+        backImage: backImage !== undefined ? (backImage ? (backImage.startsWith('images/') || backImage.startsWith('http') ? backImage : 'images/' + backImage) : '') : products[index].backImage,
         tag: tag !== undefined ? tag : products[index].tag,
         stock: stock !== undefined ? Number(stock) : products[index].stock
     };
@@ -213,8 +213,8 @@ app.post('/api/cart/remove', (req, res) => {
 
 // ---------- COMMANDE ----------
 app.post('/api/orders', (req, res) => {
-    const { name, phone, address } = req.body;
-    if (!name || !phone || !address) {
+    const { name, address, location } = req.body;
+    if (!name || !address) {
         return res.status(400).json({ error: 'Champs manquants' });
     }
     if (cart.length === 0) {
@@ -223,15 +223,17 @@ app.post('/api/orders', (req, res) => {
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-    let message = "Bonjour DÉTERMINATION ! Je souhaite commander :\n\n";
+    let message = "Bonjour DETERMINATION ! Je souhaite commander :\n\n";
     cart.forEach(item => {
         message += `${item.name} | Taille ${item.size} | Quantité ${item.quantity} | ${formatPrice(item.price * item.quantity)}\n`;
     });
     message += `\nTOTAL : ${formatPrice(total)}`;
     message += "\n\n---\n";
     message += `Nom : ${name}\n`;
-    message += `Téléphone : ${phone}\n`;
     message += `Adresse : ${address}\n`;
+    if (location) {
+        message += `Localisation : ${location}\n`;
+    }
     message += "\n---\n";
     message += `PAIEMENT VIA WAVE :\n`;
     message += `Numéro Wave : 221774620421\n`;

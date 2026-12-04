@@ -747,29 +747,94 @@ button {
 .customer-form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
     margin-bottom: 20px;
-    padding: 15px;
-    background: #f9f9f9;
-    border: 1px solid #eee;
+    padding: 24px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    color: #f5f5f5;
 }
 
 .customer-form h3 {
-    font-size: 13px;
-    margin: 0 0 10px 0;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
     text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.customer-form > p {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin: 0 0 12px 0;
 }
 
 .customer-form input {
-    padding: 12px;
-    border: 1px solid #ddd;
-    font-size: 11px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #333;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    font-size: 13px;
     font-family: inherit;
+    border-radius: 6px;
+    transition: .2s;
+    box-sizing: border-box;
 }
 
 .customer-form input:focus {
     outline: none;
-    border-color: #111;
+    border-color: #fff;
+}
+
+.customer-form input::placeholder {
+    color: #555;
+}
+
+.customer-form button.checkout-button {
+    margin-top: 4px;
+    width: 100%;
+}
+
+.cancel-button {
+    width: 100%;
+    margin-top: 10px;
+    background: #222 !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+}
+
+.cancel-button:hover {
+    background: #333 !important;
+    border-color: #666 !important;
+}
+
+#use-location {
+    background: #111 !important;
+    color: #fff !important;
+    border: 1px solid #333 !important;
+    padding: 12px 16px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    white-space: nowrap;
+}
+
+#use-location:hover {
+    background: #222 !important;
+    border-color: #555 !important;
+}
+
+#location-hint {
+    font-size: 10px;
+    color: #666;
+    margin-top: 4px;
+    text-align: center;
 }
 
 /* MOBILE & TABLETTE */

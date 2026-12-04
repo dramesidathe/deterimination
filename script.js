@@ -24,6 +24,13 @@ function formatPrice(price) {
     return Number(price || 0).toLocaleString("fr-FR") + " FCFA";
 }
 
+// CHEMIN DES IMAGES
+function imageUrl(path) {
+    if (!path) return "";
+    if (path.startsWith("http")) return path;
+    return "http://localhost:3000/images/" + path.replace(/^images\//, "");
+}
+
 // CHARGEMENT DES PRODUITS DEPUIS LE BACK END
 async function loadProducts() {
     try {
@@ -70,14 +77,14 @@ function displayProducts() {
                 <div class="product-image">
                     ${product.image ? `
                         <img class="front-image"
-                             src="${product.image}"
+                             src="${imageUrl(product.image)}"
                              alt="${product.name} - devant"
                              onerror="this.remove()">
                     ` : ""}
 
                     ${product.backImage ? `
                         <img class="back-image"
-                             src="${product.backImage}"
+                             src="${imageUrl(product.backImage)}"
                              alt="${product.name} - derrière"
                              onerror="this.remove()">
                     ` : ""}
@@ -176,7 +183,7 @@ async function updateCart() {
 
     cartItems.innerHTML = cart.map(item => `
         <div class="cart-item">
-            ${item.image ? `<img src="${item.image}" alt="${item.name}" onerror="this.remove()">` : ""}
+             ${item.image ? `<img src="${imageUrl(item.image)}" alt="${item.name}" onerror="this.remove()">` : ""}
 
             <div class="cart-item-info">
                 <h3>${item.name}</h3>
@@ -377,10 +384,10 @@ if (confirmOrderBtn) {
         if (cart.length === 0) return;
 
         const name = document.getElementById("customer-name").value.trim();
-        const phone = document.getElementById("customer-phone").value.trim();
         const address = document.getElementById("customer-address").value.trim();
+        const location = document.getElementById("customer-location") ? document.getElementById("customer-location").value.trim() : "";
 
-        if (!name || !phone || !address) {
+        if (!name || !address) {
             alert("Remplis tous les champs avant de commander.");
             return;
         }
@@ -389,7 +396,7 @@ if (confirmOrderBtn) {
             const response = await fetch(`${API_URL}/orders`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name, phone, address })
+                body: JSON.stringify({ name, address, location })
             });
             const data = await response.json();
 
@@ -405,6 +412,36 @@ if (confirmOrderBtn) {
             console.error("Erreur commande:", error);
             alert("Erreur lors de la commande. Vérifiez que le serveur est démarré.");
         }
+    });
+}
+
+// LOCALISATION
+const useLocationBtn = document.getElementById("use-location");
+if (useLocationBtn) {
+    useLocationBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+            alert("La géolocalisation n'est pas supportée par ton navigateur.");
+            return;
+        }
+        useLocationBtn.textContent = "Recherche...";
+        useLocationBtn.disabled = true;
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const { latitude, longitude } = pos.coords;
+                const mapsUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
+                document.getElementById("customer-location").value = mapsUrl;
+                document.getElementById("location-hint").textContent = "Position capturée ✓";
+                document.getElementById("location-hint").style.color = "#00c851";
+                useLocationBtn.textContent = "📍 Position capturée";
+                useLocationBtn.disabled = false;
+            },
+            (err) => {
+                alert("Impossible de récupérer ta position. Saisis ton adresse manuellement.");
+                useLocationBtn.textContent = "📍 Ma position";
+                useLocationBtn.disabled = false;
+            },
+            { enableHighAccuracy: true }
+        );
     });
 }
 

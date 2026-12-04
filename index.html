@@ -112,9 +112,9 @@
             <a href="#accueil">ACCUEIL</a>
             <a href="#boutique">BOUTIQUE</a>
             <a href="#contact">CONTACT</a>
-            <a href="/admin" style="margin-left:auto;">ADMIN</a>
+            <a href="privacy.html">POLITIQUE DE CONFIDENTIALITÉ</a>
         </div>
-        <p class="copyright">© 2026 DÉTERMINATION. TOUS DROITS RÉSERVÉS.</p>
+        <p class="copyright">© 2026 DETERMINATION. TOUS DROITS RÉSERVÉS.</p>
     </footer>
 
     <!-- FOND DU PANIER -->
@@ -140,10 +140,14 @@
             <div id="customer-form" class="customer-form" style="display:none;">
                 <h3>Tes informations</h3>
                 <input type="text" id="customer-name" placeholder="Ton nom complet">
-                <input type="tel" id="customer-phone" placeholder="Ton numéro de téléphone">
-                <input type="text" id="customer-address" placeholder="Ton adresse de livraison">
+                <div style="display:flex;gap:8px;">
+                    <input type="text" id="customer-address" placeholder="Ton adresse de livraison" flex:1>
+                    <button type="button" id="use-location" style="background:#111;color:#fff;border:1px solid #333;padding:12px 16px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">📍 Ma position</button>
+                </div>
+                <p id="location-hint" style="font-size:10px;color:#666;margin-top:4px;">La localisation aidera à préparer ta livraison.</p>
+                <input type="hidden" id="customer-location">
                 <button id="confirm-order" class="checkout-button">Confirmer la commande ↗</button>
-                <button id="cancel-order" type="button" style="background:#eee;color:#111;margin-top:10px;">Annuler</button>
+                <button id="cancel-order" type="button" class="cancel-button">Annuler</button>
             </div>
 
             <button id="checkout-button" class="checkout-button">
