@@ -18,17 +18,17 @@
             --accent: #ffffff;
             --danger: #ff4444;
         }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        body { background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
         a { color: inherit; text-decoration: none; }
 
         .login-wrap { width: 100%; max-width: 440px; }
         .brand { text-align: center; margin-bottom: 48px; }
-        .brand-name { font-size: 32px; font-weight: 900; letter-spacing: -2px; color: var(--accent); }
+        .brand-name { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; color: var(--accent); }
         .brand-name span { color: var(--muted); }
         .brand-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 8px; }
 
-        .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 40px; }
-        .login-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; letter-spacing: -1px; }
+        .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 40px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+        .login-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; letter-spacing: -0.5px; }
         .login-sub { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
         .login-msg { margin-bottom: 20px; min-height: 24px; }
 
@@ -67,48 +67,61 @@
 
             <div class="form-group">
                 <label class="form-label">Identifiant</label>
-                <input type="text" id="admin-user" class="form-input" placeholder="admin" value="admin">
+                <input type="text" id="admin-user" class="form-input" placeholder="Identifiant" autocomplete="username">
             </div>
             <div class="form-group">
                 <label class="form-label">Mot de passe</label>
-                <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" value="admin123">
+                <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" autocomplete="current-password">
             </div>
             <button class="btn btn-primary" id="btn-login">Se connecter</button>
             <div class="footer-note">
+                <a href="/">← Retour à la boutique</a><br><br>
                 © 2026 DETERMINATION. Accès réservé.
             </div>
         </div>
     </div>
 
     <script>
-        const API = 'http://localhost:3000';
+        const API = '';
 
         async function login() {
             const user = document.getElementById('admin-user').value;
             const pass = document.getElementById('admin-pass').value;
             const msgEl = document.getElementById('login-msg');
+            const btn = document.getElementById('btn-login');
+
+            msgEl.textContent = '';
+            btn.disabled = true;
+            btn.textContent = 'Connexion...';
 
             try {
                 const res = await fetch(API + '/admin/login', {
                     method: 'POST',
+                    credentials: 'same-origin',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username: user, password: pass })
                 });
-                const data = await res.json();
+                const data = await res.json().catch(() => ({}));
 
-                if (data.success) {
+                if (res.ok && data.success) {
                     localStorage.setItem('adminToken', data.token);
                     window.location.href = '/admin.html';
                 } else {
-                    msgEl.innerHTML = '<div style="color:' + getComputedStyle(document.documentElement).getPropertyValue('--danger').trim() + ';font-size:12px;background:rgba(255,68,68,0.1);padding:10px;border-radius:6px;border:1px solid var(--danger);">' + data.error + '</div>';
+                    msgEl.textContent = data.error || 'Identifiants incorrects';
+                    msgEl.style.color = 'var(--danger)';
+                    msgEl.style.fontSize = '12px';
                 }
             } catch (e) {
                 msgEl.innerHTML = '<div style="color:var(--danger);font-size:12px;background:rgba(255,68,68,0.1);padding:10px;border-radius:6px;border:1px solid var(--danger);">Erreur de connexion au serveur.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Se connecter';
             }
         }
 
         document.getElementById('btn-login').addEventListener('click', login);
-        document.getElementById('admin-pass').addEventListener('keypress', (e) => { if (e.key === 'Enter') login(); });
+        document.getElementById('admin-user').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+        document.getElementById('admin-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
     </script>
 </body>
 </html>

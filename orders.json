@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "createdAt": "2026-12-04T22:26:12.401Z",
+    "status": "En attente",
+    "name": "mk",
+    "address": "",
+    "location": "https://www.google.com/maps?q=14.752926,-17.4429315",
+    "items": [
+      {
+        "id": 7,
+        "name": "Oversized t-shirt Rouge",
+        "size": "M",
+        "quantity": 1,
+        "price": 9000
+      }
+    ],
+    "total": 9000
+  }
+]

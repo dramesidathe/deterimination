@@ -1,25 +1,36 @@
 # DETERMINATION
 
-Boutique streetwear statique (français, prix en FCFA). Ouvrez `index.html` directement — pas de build, pas de serveur de développement, pas de gestionnaire de paquets.
+Boutique streetwear (français, prix en FCFA) avec un serveur Express. Ne pas ouvrir `index.html` en fichier local : lancer le serveur.
+
+```bash
+cd deterimination
+npm start
+```
+
+Puis ouvrir `http://localhost:PORT` (3000 par défaut).
 
 ## Points d'entrée
-- `index.html` — la seule page
-- `style.css` — tous les styles
-- `script.js` — toute la logique, y compris le catalogue produits
+- `index.html` / `style.css` / `script.js` — boutique
+- `server.js` — API, panier par session, commandes, admin
+- `login.html` / `admin.html` — gestion du catalogue
+- `products.json` — catalogue persisté
+- `orders.json` — historique des commandes
+- `carts.json` — paniers par cookie de session
 
-## Catalogue produits
-Les produits sont codés en dur dans `script.js` sous forme d'un tableau `products` (`script.js:9`). Pour ajouter/modifier/supprimer un article, éditez ce tableau — chaque entrée doit contenir `id`, `name`, `price`, `category`, `image`, `backImage`, `tag`.
+## Catalogue
+Ajouter / modifier / supprimer via l'admin (`/admin`) ou `products.json`. Chaque produit : `id`, `name`, `price`, `category`, `gender`, `image`, `backImage`, `tag`, `stock`. Les `id` doivent rester uniques. Le panier s'indexe sur `id + taille`.
 
-**Veillez à ce que les `id` restent uniques.** Le panier s'indexe sur `id + taille`, donc des ids en double peuvent fusionner des articles différents.
+## Panier et commande
+Le panier est lié à un cookie HttpOnly `cart_sid` (un visiteur = un panier). Le stock est contrôlé à l'ajout et décrémenté à la commande. La commande ouvre WhatsApp et enregistre une ligne dans `orders.json`.
 
 ## Paiement
-Le paiement ouvre un lien WhatsApp (`wa.me/...`). Le numéro est codé en dur à `script.js:6` (`WHATSAPP_NUMBER`). S'il est invalide, le paiement affiche une alerte et s'interrompt.
+WhatsApp / Wave : `WHATSAPP_NUMBER` et `WAVE_NUMBER` (défaut `221774620421`).
 
-## Panier
-Le panier est en mémoire uniquement (`let cart = []` à `script.js:115`) — il est réinitialisé au rechargement. Il n'y a pas de persistance ni de backend.
+## Admin
+Identifiants : `ADMIN_USER` et `ADMIN_PASS`. En local, défaut `admin` / `admin123` (avertissement au démarrage). En production (`NODE_ENV=production`), ces variables sont obligatoires. Le jeton expire après 8 h. Les uploads n'acceptent que JPEG, PNG, WebP, GIF (5 Mo max).
 
 ## Images
-Les images produits se trouvent dans `images/`. Les balises `img` utilisent `onerror="this.remove()"` : les images manquantes disparaissent silencieusement au lieu d'afficher une icône cassée.
+Dossier `images/`. Les balises `img` utilisent `onerror="this.remove()"`.
 
 ## Aucun outil
-Il n'y a pas de lint, de test, de typecheck, de formateur ni de CI. Vérifiez les changements en ouvrant `index.html` dans un navigateur.
+Pas de lint, test, typecheck, formateur ni CI. Vérifier dans le navigateur après `npm start`.
