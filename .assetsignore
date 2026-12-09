@@ -9,5 +9,8 @@ orders.json
 carts.json
 .dev.vars
 .git
+.wrangler
+.devin
+.assetsignore
 AGENTS.md
 *.log
