@@ -27,7 +27,10 @@ Le panier est lié à un cookie HttpOnly `cart_sid` (un visiteur = un panier). L
 WhatsApp / Wave : `WHATSAPP_NUMBER` et `WAVE_NUMBER` (défaut `221774620421`).
 
 ## Admin
-Identifiants : `ADMIN_USER` et `ADMIN_PASS`. En local, défaut `admin` / `admin123` (avertissement au démarrage). En production (`NODE_ENV=production`), ces variables sont obligatoires. Le jeton expire après 8 h. Les uploads n'acceptent que JPEG, PNG, WebP, GIF (5 Mo max).
+Identifiants : `ADMIN_USER` et `ADMIN_PASS` (variables d'environnement, aucun défaut — sans elles l'admin est désactivé). Le jeton expire après 8 h. Les uploads n'acceptent que JPEG, PNG, WebP, GIF (5 Mo max).
+
+## Déploiement Cloudflare
+`worker.js` + `wrangler.jsonc` : Worker + assets statiques + KV (`DATA`). Images uploadées stockées en KV (`img:`/`imgtype:`), fallback R2 (`IMAGES`) si le bucket est configuré. Secrets : `ADMIN_USER`, `ADMIN_PASS`, `WHATSAPP_NUMBER`, `WAVE_NUMBER`. `.assetsignore` exclut les fichiers sensibles des assets. Commandes Workers Builds : deploy `npx wrangler deploy`, preview `npx wrangler versions upload`.
 
 ## Images
 Dossier `images/`. Les balises `img` utilisent `onerror="this.remove()"`.

@@ -39,8 +39,8 @@ const CARTS_FILE = path.join(__dirname, 'carts.json');
 const WHATSAPP_NUMBER = (process.env.WHATSAPP_NUMBER || '221774620421').replace(/\D/g, '');
 const WAVE_NUMBER = process.env.WAVE_NUMBER || WHATSAPP_NUMBER;
 const isProd = process.env.NODE_ENV === 'production';
-const ADMIN_USER = process.env.ADMIN_USER || (isProd ? '' : 'admin');
-const ADMIN_PASS = process.env.ADMIN_PASS || (isProd ? '' : 'admin123');
+const ADMIN_USER = process.env.ADMIN_USER || '';
+const ADMIN_PASS = process.env.ADMIN_PASS || '';
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_LOGIN_ATTEMPTS = 10;
@@ -614,8 +614,6 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
     if (!ADMIN_USER || !ADMIN_PASS) {
         console.warn('ADMIN_USER / ADMIN_PASS non définis : connexion admin désactivée.');
-    } else if (!process.env.ADMIN_PASS) {
-        console.warn('Mot de passe admin par défaut. Définissez ADMIN_PASS avant une mise en ligne.');
     }
     console.log(`Serveur DETERMINATION sur http://localhost:${PORT}`);
 });

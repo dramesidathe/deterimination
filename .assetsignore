@@ -1,0 +1,13 @@
+node_modules
+server.js
+worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+products.json
+orders.json
+carts.json
+.dev.vars
+.git
+AGENTS.md
+*.log
